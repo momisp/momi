@@ -2,7 +2,6 @@ import { test, expect, type Locator, type Page } from '@playwright/test';
 
 const BASE_URL = 'http://192.168.0.85:81/login?redirect=%252Findex';
 
-/** 测试环境账号：优先读环境变量，未配置时使用占位账号（联调时改为有效 OA 账号） */
 const LOGIN_USER = process.env.OA_LOGIN_USER ?? 'admin';
 const LOGIN_PASS = process.env.OA_LOGIN_PASSWORD ?? 'admin123';
 
@@ -15,23 +14,15 @@ async function fillLoginForm(page: Page) {
   const loginForm = page.locator('#loginForm');
   await expect(loginForm).toBeVisible({ timeout: 30_000 });
 
-  const account = page
-    .locator('#account')
-    .or(loginForm.getByRole('textbox').first())
-    .or(loginForm.locator('input:not([type="password"])').first());
-  const password = page
-    .locator('#password')
-    .or(loginForm.locator('input[type="password"]'));
-
-  await account.fill(LOGIN_USER);
-  await password.fill(LOGIN_PASS);
+  await page.locator('#account').fill(LOGIN_USER);
+  await page.locator('#password').fill(LOGIN_PASS);
 }
 
 async function loginToWorkbench(page: Page) {
   await page.goto(BASE_URL);
   await fillLoginForm(page);
   await page.getByRole('button', { name: '登 录' }).click();
-  await expect(page.getByText('工作台', { exact: true })).toBeVisible({
+  await expect(page.getByText('工作台', { exact: true }).first()).toBeVisible({
     timeout: 60_000,
   });
 }
@@ -44,6 +35,10 @@ async function selectBizVersion(page: Page, label: string) {
     return;
   }
   await page.getByText(label, { exact: true }).first().click();
+}
+
+async function switchHomeTab(page: Page, tabName: '常用' | '全部') {
+  await page.getByText(tabName, { exact: true }).first().click();
 }
 
 async function openUserRankingFromHome(page: Page) {
@@ -64,39 +59,37 @@ test.describe('蜂巢 V2 用户排行 · 冒烟主路径', () => {
   test('打开入口页展示登录表单', async ({ page }) => {
     await page.goto(BASE_URL);
     await expect(page.locator('#loginForm')).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('#account')).toBeVisible();
+    await expect(page.locator('#password')).toBeVisible();
     await expect(page.getByRole('button', { name: '登 录' })).toBeVisible();
   });
 
-  test('登录后进入工作台侧栏', async ({ page }) => {
+  test('登录后进入工作台且四侧栏入口可见', async ({ page }) => {
     await loginToWorkbench(page);
-    await expect(page.getByText('工作台', { exact: true })).toBeVisible();
-    await expect(page.getByText('消息', { exact: true }).first()).toBeVisible();
-    await expect(page.getByText('通讯录', { exact: true }).first()).toBeVisible();
+    for (const item of ['消息', '工作台', '通讯录', '快捷键'] as const) {
+      await expect(page.getByText(item, { exact: true }).first()).toBeVisible();
+    }
+  });
+
+  test('侧栏点通讯录主区不白屏', async ({ page }) => {
+    await loginToWorkbench(page);
+    await page.getByText('通讯录', { exact: true }).first().click();
+    await expect(page.locator('body')).not.toHaveText(/^$/);
     await expect(page.getByText('快捷键', { exact: true }).first()).toBeVisible();
   });
 
-  test('侧栏切换消息与通讯录主区有内容', async ({ page }) => {
-    await loginToWorkbench(page);
-    await page.getByText('消息', { exact: true }).first().click();
-    await expect(page.locator('body')).toContainText(/./);
-    await page.getByText('通讯录', { exact: true }).first().click();
-    await expect(page.locator('body')).toContainText(/./);
-  });
-
-  test('切换 V2 用户排行后常用区出现三入口', async ({ page }) => {
+  test('切换 V2 用户排行后常用区仅三入口且无龙翔币回收', async ({ page }) => {
     await loginToWorkbench(page);
     await selectBizVersion(page, 'V2 用户排行');
     await expect(page.getByText('用户排行', { exact: true }).first()).toBeVisible({
       timeout: 15_000,
     });
-    await expect(
-      page.getByText('游戏申请设置', { exact: true }).first(),
-    ).toBeVisible();
+    await expect(page.getByText('游戏申请设置', { exact: true }).first()).toBeVisible();
     await expect(page.getByText('公司架构', { exact: true }).first()).toBeVisible();
     await expect(page.getByText('龙翔币回收', { exact: true })).toHaveCount(0);
   });
 
-  test('常用区打开用户排行展示筛选与列表', async ({ page }) => {
+  test('常用区打开用户排行展示筛选搜索与清空', async ({ page }) => {
     await loginToWorkbench(page);
     await selectBizVersion(page, 'V2 用户排行');
     await openUserRankingFromHome(page);
@@ -105,15 +98,7 @@ test.describe('蜂巢 V2 用户排行 · 冒烟主路径', () => {
     await expect(page.getByText('清空', { exact: true }).first()).toBeVisible();
   });
 
-  test('用户排行点搜索后列表区域仍可见', async ({ page }) => {
-    await loginToWorkbench(page);
-    await selectBizVersion(page, 'V2 用户排行');
-    await openUserRankingFromHome(page);
-    await rankingSearchButton(page).click();
-    await expect(page.locator('table').first()).toBeVisible({ timeout: 15_000 });
-  });
-
-  test('用户排行展开行后可打开付费记录弹窗', async ({ page }) => {
+  test('用户排行搜索后展开行可打开付费记录弹窗含序列', async ({ page }) => {
     await loginToWorkbench(page);
     await selectBizVersion(page, 'V2 用户排行');
     await openUserRankingFromHome(page);
@@ -136,13 +121,26 @@ test.describe('蜂巢 V2 用户排行 · 冒烟主路径', () => {
     await expect(dialog.getByText('序', { exact: true }).first()).toBeVisible();
   });
 
-  test('常用区打开公司架构默认账号管理', async ({ page }) => {
+  test('常用区打开游戏申请设置可点配置渠道权限', async ({ page }) => {
     await loginToWorkbench(page);
     await selectBizVersion(page, 'V2 用户排行');
-    await page.getByText('公司架构', { exact: true }).first().click();
-    await expect(page.getByText('账号管理', { exact: true }).first()).toBeVisible({
+    await page.getByText('游戏申请设置', { exact: true }).first().click();
+    await expect(page.getByText('申请设置', { exact: true }).first()).toBeVisible({
       timeout: 30_000,
     });
-    await expect(page.getByText('请输入姓名').first()).toBeVisible();
+    await page.getByRole('button', { name: '配置渠道权限' }).click();
+    await expect(page.getByRole('dialog').first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('可见性', { exact: true }).first()).toBeVisible();
+  });
+
+  test('全部入口打开用户列表展示龙翔币列且无金币余额列', async ({ page }) => {
+    await loginToWorkbench(page);
+    await selectBizVersion(page, '全部页面');
+    await switchHomeTab(page, '全部');
+    await page.getByText('用户列表', { exact: true }).first().click();
+    await expect(page.getByText('龙翔币', { exact: true }).first()).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(page.getByText('金币余额', { exact: true })).toHaveCount(0);
   });
 });
