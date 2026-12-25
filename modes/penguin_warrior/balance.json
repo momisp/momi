@@ -1,0 +1,52 @@
+{
+  "meta": { "version": "1.0", "bomb_fuse_sec": 2.5, "tile_px": 40 },
+  "player": {
+    "lives": 3,
+    "continue_lives": 2,
+    "speed_base": 3.2,
+    "bomb_max": 8,
+    "fire_max": 9,
+    "speed_max_mul": 1.85,
+    "bomb_cooldown_sec": 0.35,
+    "invuln_after_hit_sec": 2.0
+  },
+  "grid": { "cols": 15, "rows": 13 },
+  "worlds": [
+    { "id": 1, "key": "snow", "name": "雪原", "palette": ["#e8f4fc", "#7eb8da", "#2d5a7b"], "enemy_bias": ["patrol", "patrol", "chase"] },
+    { "id": 2, "key": "ice", "name": "冰窟", "palette": ["#d4f1f9", "#88cce0", "#1a4d66"], "enemy_bias": ["patrol", "chase", "chase"] },
+    { "id": 3, "key": "volcano", "name": "火山", "palette": ["#3d1810", "#c44d2a", "#ffcc66"], "enemy_bias": ["chase", "chase", "bomber"] },
+    { "id": 4, "key": "jungle", "name": "丛林", "palette": ["#1a3d1a", "#3d8c3d", "#c4e86a"], "enemy_bias": ["patrol", "chase", "bomber"] },
+    { "id": 5, "key": "factory", "name": "工厂", "palette": ["#2a2a32", "#6a6a78", "#f0c040"], "enemy_bias": ["chase", "bomber", "bomber"] },
+    { "id": 6, "key": "ruins", "name": "遗迹", "palette": ["#3d3428", "#8c7355", "#d4c4a8"], "enemy_bias": ["chase", "bomber", "bomber"] },
+    { "id": 7, "key": "aurora", "name": "极光要塞", "palette": ["#0a1628", "#284878", "#66ffcc"], "enemy_bias": ["bomber", "bomber", "bomber"] }
+  ],
+  "difficulty_tiers": [
+    { "star": 1, "label": "★1", "enemy_count_mul": 0.55, "enemy_speed_mul": 0.72, "fuse_mul": 1.35, "soft_density_mul": 0.75, "item_drop_mul": 1.45, "time_limit_sec": 300, "ai_bomb_chance_mul": 0.35 },
+    { "star": 2, "label": "★2", "enemy_count_mul": 0.7, "enemy_speed_mul": 0.82, "fuse_mul": 1.2, "soft_density_mul": 0.85, "item_drop_mul": 1.3, "time_limit_sec": 270, "ai_bomb_chance_mul": 0.5 },
+    { "star": 3, "label": "★3", "enemy_count_mul": 0.85, "enemy_speed_mul": 0.92, "fuse_mul": 1.08, "soft_density_mul": 0.95, "item_drop_mul": 1.15, "time_limit_sec": 240, "ai_bomb_chance_mul": 0.65 },
+    { "star": 4, "label": "★4", "enemy_count_mul": 1.0, "enemy_speed_mul": 1.0, "fuse_mul": 1.0, "soft_density_mul": 1.0, "item_drop_mul": 1.0, "time_limit_sec": 210, "ai_bomb_chance_mul": 0.8 },
+    { "star": 5, "label": "★5", "enemy_count_mul": 1.15, "enemy_speed_mul": 1.12, "fuse_mul": 0.92, "soft_density_mul": 1.08, "item_drop_mul": 0.88, "time_limit_sec": 180, "ai_bomb_chance_mul": 1.0 },
+    { "star": 6, "label": "★6", "enemy_count_mul": 1.3, "enemy_speed_mul": 1.25, "fuse_mul": 0.85, "soft_density_mul": 1.15, "item_drop_mul": 0.75, "time_limit_sec": 150, "ai_bomb_chance_mul": 1.2 },
+    { "star": 7, "label": "★7", "enemy_count_mul": 1.5, "enemy_speed_mul": 1.4, "fuse_mul": 0.78, "soft_density_mul": 1.25, "item_drop_mul": 0.6, "time_limit_sec": 120, "ai_bomb_chance_mul": 1.45 }
+  ],
+  "stage_enemy_base": [
+    { "stage": 1, "count": 4, "hp_mul": 1.0 },
+    { "stage": 2, "count": 6, "hp_mul": 1.15 },
+    { "stage": 3, "count": 1, "hp_mul": 4.5, "is_boss": true }
+  ],
+  "enemy_types": {
+    "patrol": { "speed": 2.0, "hp": 1, "ai": "patrol", "color": "#c44d4d" },
+    "chase": { "speed": 2.65, "hp": 1, "ai": "chase", "color": "#4d6bc4" },
+    "bomber": { "speed": 2.35, "hp": 2, "ai": "bomber", "color": "#c4a84d", "bomb_cd": 3.5 }
+  },
+  "items": {
+    "bomb_up": { "chance_on_soft": 0.22 },
+    "fire_up": { "chance_on_soft": 0.2 },
+    "speed_up": { "chance_on_soft": 0.15 }
+  },
+  "level_gen": {
+    "soft_brick_base_density": 0.42,
+    "trap_density": 0.04,
+    "border_hard": true
+  }
+}
