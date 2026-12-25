@@ -1,0 +1,39 @@
+{
+  "license": "CC0 — Kenney (kenney.nl), copied via pipeline",
+  "copy_to": [
+    "modes/penguin_warrior/assets/sfx/",
+    "integrated/relax-games/modes/circle_survivor/assets/sfx/"
+  ],
+  "kenney_roots": [
+    "star_rail_duel/assets/sfx",
+    "Kenney/Interface Sounds/Audio",
+    "Kenney/Impact Sounds/Audio",
+    "Kenney/Digital Audio/Audio"
+  ],
+  "files": [
+    { "dest": "ui_select.ogg", "kenney": "Interface Sounds/Audio/select_001.ogg", "event": "ui_select", "ms": 80 },
+    { "dest": "ui_confirm.ogg", "kenney": "Interface Sounds/Audio/confirmation_001.ogg", "event": "ui_confirm", "ms": 120 },
+    { "dest": "ui_back.ogg", "kenney": "Interface Sounds/Audio/back_001.ogg", "event": "ui_back", "ms": 100 },
+    { "dest": "ui_pause.ogg", "kenney": "Interface Sounds/Audio/toggle_001.ogg", "event": "ui_pause", "ms": 90 },
+    { "dest": "bomb_place.ogg", "kenney": "Impact Sounds/Audio/impactMetal_light_000.ogg", "event": "bomb_place", "ms": 150 },
+    { "dest": "explode.ogg", "kenney": "Impact Sounds/Audio/impactGeneric_light_004.ogg", "event": "explode", "ms": 400, "note": "可换 impactBell_* 更脆" },
+    { "dest": "explode_chain.ogg", "kenney": "Digital Audio/Audio/highDown.ogg", "event": "explode_chain", "ms": 200 },
+    { "dest": "brick_break.ogg", "kenney": "Impact Sounds/Audio/impactWood_medium_000.ogg", "event": "brick_break", "ms": 180 },
+    { "dest": "item_pickup.ogg", "kenney": "Interface Sounds/Audio/pluck_001.ogg", "event": "item_pickup", "ms": 120 },
+    { "dest": "player_hurt.ogg", "kenney": "Impact Sounds/Audio/impactSoft_heavy_000.ogg", "event": "player_hurt", "ms": 500 },
+    { "dest": "enemy_die.ogg", "kenney": "Digital Audio/Audio/pepSound1.ogg", "event": "enemy_die", "ms": 250 },
+    { "dest": "trap_hit.ogg", "kenney": "Interface Sounds/Audio/error_001.ogg", "event": "trap_hit", "ms": 200 },
+    { "dest": "stage_clear.ogg", "kenney": "Interface Sounds/Audio/confirmation_002.ogg", "event": "stage_clear", "ms": 800 },
+    { "dest": "game_over.ogg", "kenney": "Interface Sounds/Audio/error_004.ogg", "event": "game_over", "ms": 1200 },
+    { "dest": "time_warning.ogg", "kenney": "Interface Sounds/Audio/scroll_001.ogg", "event": "time_warning", "ms": 150 },
+    { "dest": "bgm_menu.ogg", "kenney": "Digital Audio/Audio/pepSound3.ogg", "event": "bgm_menu", "loop": true, "note": "占位短 loop，R2 换 OGA 长曲" },
+    { "dest": "bgm_battle.ogg", "kenney": "Digital Audio/Audio/pepSound5.ogg", "event": "bgm_battle", "loop": true, "note": "占位短 loop，R2 换紧张曲" }
+  ],
+  "volume": { "bgm": 0.35, "sfx": 0.5 },
+  "cooldown_ms": {
+    "explode": 120,
+    "brick_break": 80,
+    "enemy_die": 100,
+    "bomb_place": 200
+  }
+}
